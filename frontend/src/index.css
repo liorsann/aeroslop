@@ -1,0 +1,69 @@
+@import '@fontsource/ibm-plex-sans-hebrew/hebrew-400.css';
+@import '@fontsource/ibm-plex-sans-hebrew/hebrew-500.css';
+@import '@fontsource/ibm-plex-sans-hebrew/hebrew-600.css';
+@import '@fontsource/ibm-plex-sans-hebrew/latin-400.css';
+@import '@fontsource/ibm-plex-sans-hebrew/latin-500.css';
+@import '@fontsource/ibm-plex-sans-hebrew/latin-600.css';
+
+body {
+  font-variant-numeric: tabular-nums;
+}
+
+/* One screen: the aircraft and the figures share the height that the table leaves. */
+.app {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  height: 100dvh;
+  min-height: 780px;
+  padding-bottom: 12px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 12px;
+  min-height: 0;
+  padding-inline: 16px;
+}
+
+.panel {
+  min-width: 0;
+  min-height: 0;
+  background: #fff;
+  border: 1px solid var(--chakra-colors-line);
+  border-radius: 8px;
+}
+
+@media (max-width: 960px) {
+  .app {
+    display: block;
+    height: auto;
+  }
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    margin-block: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.loads-table {
+  height: 246px;
+  margin-inline: 16px;
+}
+
+.loads-table .ag-row:not(.ag-row-pinned) {
+  cursor: pointer;
+}
+
+.loads-table .ag-row-pinned {
+  font-weight: 600;
+}

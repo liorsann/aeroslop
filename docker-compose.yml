@@ -1,0 +1,45 @@
+services:
+  database:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: aerobalance
+      POSTGRES_DB: aerobalance
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U aerobalance']
+      interval: 3s
+      retries: 20
+
+  calc-server:
+    build: calc-server
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:8080/actuator/health']
+      interval: 5s
+      retries: 20
+
+  backend:
+    build: backend
+    environment:
+      DATABASE_URL: postgres://aerobalance:${POSTGRES_PASSWORD}@database:5432/aerobalance
+      CALC_SERVER_URL: http://calc-server:8080
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    depends_on:
+      database: { condition: service_healthy }
+      calc-server: { condition: service_healthy }
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:3000/api/health']
+      interval: 5s
+      retries: 20
+
+  frontend:
+    build: frontend
+    ports:
+      - '8000:80'
+    depends_on:
+      backend: { condition: service_healthy }
+
+volumes:
+  database:
