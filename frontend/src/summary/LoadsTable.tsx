@@ -60,9 +60,10 @@ const COLUMNS: ColDef<Row>[] = [
     field: 'item',
     headerName: 'מטען',
     flex: 1.8,
+    minWidth: 180,
     cellRenderer: ({ value }: { value: string }) => <bdi>{value}</bdi>,
   },
-  { field: 'type', headerName: 'סוג', flex: 1.2 },
+  { field: 'type', headerName: 'סוג', flex: 1.2, minWidth: 120 },
   { field: 'quantity', headerName: 'כמות', flex: 0.7 },
   {
     field: 'unitWeight',
@@ -80,13 +81,15 @@ const COLUMNS: ColDef<Row>[] = [
     field: 'moment',
     headerName: 'מומנט (מינוס = שמאל)',
     flex: 1.3,
+    minWidth: 170,
     ...number(formatMoment),
   },
 ];
 
 const DEFAULT_COLUMN: ColDef<Row> = {
   flex: 1,
-  minWidth: 80,
+  // Wide enough for the values. On a phone the table scrolls sideways instead of cutting them off.
+  minWidth: 100,
   sortable: false,
   resizable: false,
   suppressMovable: true,

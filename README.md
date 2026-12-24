@@ -18,6 +18,11 @@ docker compose up --build
 
 Open http://localhost:8000. Tables and starting data are created on the first start.
 
+### In the browser, without installing anything
+
+[Open it in GitHub Codespaces](https://codespaces.new/liorsann/aeroslop). It starts by itself. When
+the terminal shows the address of the site, open it. The first start takes several minutes.
+
 ## Parts
 
 | Folder        | What it is                                 | Built with                                                        |
